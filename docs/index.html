@@ -3,7 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Four Seasons Mahjong</title>
+  <title>Four Seasons Mahjong – Ad-free Mahjong Solitaire</title>
+  <meta name="description" content="Four Seasons Mahjong is a calm, ad-free mahjong solitaire game. 100 boards that can always be cleared, no timers, works offline. Free on iPhone, iPad and Mac.">
+  <link rel="canonical" href="https://yishenbuilds.github.io/FourSeasonsMahjong/">
+  <link rel="icon" type="image/png" href="./assets/four-seasons-mahjong/icon-512.png">
+  <meta name="apple-itunes-app" content="app-id=6775741099">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Four Seasons Mahjong – Ad-free Mahjong Solitaire">
+  <meta property="og:description" content="Ad-free mahjong solitaire where every board can be cleared. Free on iPhone, iPad and Mac.">
+  <meta property="og:url" content="https://yishenbuilds.github.io/FourSeasonsMahjong/">
+  <meta property="og:image" content="https://yishenbuilds.github.io/FourSeasonsMahjong/assets/four-seasons-mahjong/mac-02-themes.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Four Seasons Mahjong – Ad-free Mahjong Solitaire">
+  <meta name="twitter:description" content="Ad-free mahjong solitaire where every board can be cleared. Free on iPhone, iPad and Mac.">
+  <meta name="twitter:image" content="https://yishenbuilds.github.io/FourSeasonsMahjong/assets/four-seasons-mahjong/mac-02-themes.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Four Seasons Mahjong",
+    "operatingSystem": "iOS, iPadOS, macOS",
+    "applicationCategory": "GameApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://yishenbuilds.github.io/FourSeasonsMahjong/",
+    "image": "https://yishenbuilds.github.io/FourSeasonsMahjong/assets/four-seasons-mahjong/icon-512.png",
+    "author": { "@type": "Organization", "name": "YishenBuilds" }
+  }
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -12,7 +38,10 @@
       --paper: #fffaf0;
       --line: #dacfb9;
       --accent: #315f47;
+      --serif: "Iowan Old Style", Georgia, serif;
     }
+
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -22,50 +51,183 @@
       line-height: 1.6;
     }
 
-    main {
-      width: min(720px, calc(100% - 40px));
-      margin: 48px auto;
-      padding: 32px;
+    img { display: block; max-width: 100%; height: auto; }
+
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+
+    h1, h2 {
+      font-family: var(--serif);
+      letter-spacing: 0;
+      line-height: 1.12;
+      margin: 0;
+    }
+    h1 { font-size: clamp(34px, 8vw, 56px); }
+    h2 { font-size: clamp(26px, 5vw, 36px); margin-bottom: 20px; }
+    h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 6px; }
+    p { margin: 0 0 16px; color: var(--muted); }
+
+    .hero { text-align: center; padding: 64px 0 40px; }
+    .hero img.icon {
+      width: 112px; height: 112px; margin: 0 auto 24px;
+      border-radius: 25px;
+      box-shadow: 0 12px 30px rgba(49, 44, 36, 0.18);
+    }
+    .tagline { font-size: clamp(18px, 3.4vw, 22px); color: var(--ink); max-width: 560px; margin: 16px auto 8px; text-wrap: balance; }
+    .free { margin-bottom: 28px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 17px;
+      text-decoration: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(49, 95, 71, 0.28);
+    }
+    .btn:hover { background: #274d39; }
+    .btn:focus-visible { outline-color: var(--ink); }
+
+    .shots {
+      display: flex; gap: 16px;
+      overflow-x: auto;
+      padding: 8px 20px 24px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    .shots img {
+      flex: 0 0 auto;
+      width: 240px; height: auto;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(49, 44, 36, 0.12);
+      scroll-snap-align: start;
+    }
+    .shots-wrap { width: min(1200px, 100%); margin: 0 auto; }
+    @media (min-width: 1100px) {
+      .shots { justify-content: center; overflow-x: visible; }
+    }
+
+    section { padding: 40px 0; }
+
+    .features {
+      display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    }
+    .card {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 16px;
-      box-shadow: 0 12px 30px rgba(49, 44, 36, 0.08);
+      padding: 22px 24px 8px;
+      box-shadow: 0 12px 30px rgba(49, 44, 36, 0.06);
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(30px, 7vw, 44px);
-      line-height: 1.08;
-      letter-spacing: 0;
+    .mac { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    .mac img {
+      width: 100%; height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(49, 44, 36, 0.12);
     }
+    @media (min-width: 900px) { .mac { grid-template-columns: repeat(3, 1fr); } }
 
-    p {
-      margin: 0 0 18px;
-      color: var(--muted);
-    }
+    .pricing { text-align: center; }
+    .pricing p { color: var(--ink); font-size: 18px; max-width: 640px; margin: 0 auto 24px; }
 
-    a {
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 48px;
+      text-align: center;
+      font-size: 15px;
     }
-
-    ul {
-      padding-left: 20px;
-    }
+    footer p { margin: 0 0 8px; }
+    footer nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 700; }
   </style>
 </head>
 <body>
-  <main>
+  <header class="hero wrap">
+    <img class="icon" src="./assets/four-seasons-mahjong/icon-512.png" width="112" height="112" alt="Four Seasons Mahjong app icon">
     <h1>Four Seasons Mahjong</h1>
-    <p>Public support pages for Four Seasons Mahjong.</p>
-    <ul>
-      <li><a href="./privacy/four-seasons-mahjong/">Privacy Policy</a></li>
-      <li><a href="./support/four-seasons-mahjong/">Support</a></li>
-    </ul>
-    <p>Developer: YishenBuilds<br>Contact: <a href="mailto:3649594286@qq.com">3649594286@qq.com</a></p>
+    <p class="tagline">Ad-free mahjong solitaire where every board can be cleared.</p>
+    <p class="free">Free on iPhone, iPad and Mac</p>
+    <a class="btn" href="https://apps.apple.com/us/app/four-seasons-mahjong-solitaire/id6775741099">Download on the App Store</a>
+  </header>
+
+  <div class="shots-wrap">
+    <div class="shots" role="group" aria-label="iPhone screenshots">
+      <img src="./assets/four-seasons-mahjong/iphone-01-no-ads.jpg" width="777" height="1688" loading="lazy" alt="iPhone screenshot: a mahjong solitaire board on a lotus pond background, with the headline No Ads. Just Tiles.">
+      <img src="./assets/four-seasons-mahjong/iphone-02-themes.jpg" width="777" height="1688" loading="lazy" alt="iPhone screenshot: the three tile styles, Four Seasons (free), Classic Clear and Dunhuang">
+      <img src="./assets/four-seasons-mahjong/iphone-03-never-stuck.jpg" width="777" height="1688" loading="lazy" alt="iPhone screenshot: a board that can always be cleared, never stuck">
+      <img src="./assets/four-seasons-mahjong/iphone-04-hint.jpg" width="777" height="1688" loading="lazy" alt="iPhone screenshot: large tiles with a hint highlighting a matching pair in gold, with Pause, Hint and Settings buttons">
+      <img src="./assets/four-seasons-mahjong/iphone-05-own-pace.jpg" width="777" height="1688" loading="lazy" alt="iPhone screenshot: the main menu with New Game, Continue, Today's Game and Settings, headline Play at Your Own Pace">
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section aria-labelledby="features">
+      <h2 id="features">A calm way to match tiles</h2>
+      <div class="features">
+        <div class="card">
+          <h3>No ads, no tracking, no account</h3>
+          <p>Works fully offline. Progress stays on your device.</p>
+        </div>
+        <div class="card">
+          <h3>Every board can be cleared</h3>
+          <p>All 100 boards are checked by a solver before release, growing from 72 to 120 tiles.</p>
+        </div>
+        <div class="card">
+          <h3>Easy to read</h3>
+          <p>A Large Tiles mode on iPhone, and a hint that highlights a matching pair.</p>
+        </div>
+        <div class="card">
+          <h3>No timers, no energy limits</h3>
+          <p>Pause or restart any time.</p>
+        </div>
+        <div class="card">
+          <h3>A new Today's Game every day</h3>
+          <p>Plus holiday boards: Christmas (Dec 24–31) and New Year (Jan 1–7).</p>
+        </div>
+        <div class="card">
+          <h3>Three distinct tile styles</h3>
+          <p>Four Seasons, Classic Clear and Dunhuang.</p>
+        </div>
+        <div class="card">
+          <h3>18 languages, universal app</h3>
+          <p>Universal app across iPhone, iPad and Mac. Requires iOS 17 or macOS 14 or later.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="mac">
+      <h2 id="mac">Made for the Mac too</h2>
+      <div class="mac">
+        <img src="./assets/four-seasons-mahjong/mac-01-no-ads.jpg" width="1600" height="1000" loading="lazy" alt="Mac screenshot: the game board in a window on a lotus pond background, with the headline No Ads. Just Tiles.">
+        <img src="./assets/four-seasons-mahjong/mac-02-themes.jpg" width="1600" height="1000" loading="lazy" alt="Mac screenshot: the three tile styles, Four Seasons, Classic Clear and Dunhuang">
+        <img src="./assets/four-seasons-mahjong/mac-03-never-stuck.jpg" width="1600" height="1000" loading="lazy" alt="Mac screenshot: headline 100 Boards. Never Stuck. above a tile board on a lotus pond background">
+      </div>
+    </section>
+
+    <section class="pricing" aria-labelledby="pricing">
+      <h2 id="pricing">Free to download</h2>
+      <p>One optional one-time purchase unlocks Classic Clear and Dunhuang. No subscription.</p>
+      <a class="btn" href="https://apps.apple.com/us/app/four-seasons-mahjong-solitaire/id6775741099">Download on the App Store</a>
+    </section>
   </main>
+
+  <footer>
+    <nav aria-label="Footer">
+      <a href="./privacy/four-seasons-mahjong/">Privacy Policy</a>
+      <a href="./support/four-seasons-mahjong/">Support</a>
+    </nav>
+    <p>Made by YishenBuilds · <a href="mailto:3649594286@qq.com">3649594286@qq.com</a></p>
+    <p>&copy; 2026 YishenBuilds</p>
+  </footer>
 </body>
 </html>
-
